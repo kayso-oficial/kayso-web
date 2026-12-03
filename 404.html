@@ -133,5 +133,18 @@ color: transparent; /* opcional, por compatibilidad */
     <a href="https://kayso.com.ar/" class="btn">Volver al inicio</a>
   </div>
 
+  <script>
+    // Versión en inglés si la dirección empieza con /en/
+    if (location.pathname.indexOf('/en/') === 0) {
+      document.documentElement.lang = 'en';
+      document.title = 'Page not found · KA&SO';
+      document.querySelector('h2').textContent = 'Oops, this page doesn\'t exist.';
+      document.querySelector('p').textContent = 'We may have moved the content, the URL changed or the link has a typo. No worries, you can head back home.';
+      var b = document.querySelector('.btn');
+      b.textContent = 'Back to home';
+      b.href = 'https://kayso.com.ar/en/';
+    }
+  </script>
+
 </body>
 </html>

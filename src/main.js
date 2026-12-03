@@ -1,6 +1,7 @@
 // src/main.js
 import { loadPartials } from "./include-partials";
 import { setActiveNav } from "./nav-active";
+import { initLangSwitch } from "./lang-switch";
 
 // ============================
 // 1) TEMA (oscuro / claro)
@@ -275,6 +276,20 @@ function initCodeEditorTyping() {
     { text: "}", type: "s-p" },
   ];
 
+  // En la versión en inglés, el código de ejemplo también va en inglés
+  if (document.documentElement.lang.startsWith("en")) {
+    const EN = {
+      agencia: "agency",
+      nombre: "name",
+      expertos: "experts",
+      resultado: "result",
+      "'Crecimiento 🚀'": "'Growth 🚀'",
+      "// Transformamos tu negocio": "// We transform your business",
+      '"Éxito Garantizado"': '"Guaranteed Success"',
+    };
+    codeContent.forEach((c) => { if (EN[c.text]) c.text = EN[c.text]; });
+  }
+
   const AUTO_START_DELAY = 800;
   const TYPE_DELAY = 15;
   let isTyping = false;
@@ -437,6 +452,7 @@ function initHeroVideos() {
 document.addEventListener("DOMContentLoaded", async () => {
   await loadPartials();
   setActiveNav();
+  initLangSwitch();
   initHeaderInteractions();
 
   initHeroVideos(); // <-- AGREGÁ ESTA LÍNEA

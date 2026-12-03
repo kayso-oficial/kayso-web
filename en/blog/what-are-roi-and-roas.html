@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" class="scroll-smooth">
+<head>
+    <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5KP8F83T');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>What Are ROI and ROAS? Formulas and Key Differences | KA&SO</title>
+  <meta name="description" content="Learn the real difference between ROI (profitability) and ROAS (efficiency). Exact formulas, practical examples and how to tell whether your ads are making you money." />
+  <link rel="canonical" href="https://kayso.com.ar/en/blog/what-are-roi-and-roas" />
+    <link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/que-son-roi-y-roas" />
+    <link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/what-are-roi-and-roas" />
+    <link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/que-son-roi-y-roas" />
+<!-- Favicons -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48x48.png">
+
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#BE1825">
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <link rel="stylesheet" href="/styles.css" />
+
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem("theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    .post-prose p { margin: 0.85rem 0; line-height: 1.85; }
+    .post-prose h2 { margin-top: 2.2rem; margin-bottom: 0.8rem; }
+    .post-prose h3 { margin-top: 1.6rem; margin-bottom: 0.6rem; }
+    .post-prose ul { margin: 0.9rem 0; }
+    .post-prose hr { border-color: rgba(255,255,255,0.10); }
+    /* Ajuste para modo claro en HR */
+    html[data-theme="light"] .post-prose hr { border-color: rgba(0,0,0,0.10); }
+  </style>
+</head>
+
+<body class="font-sans antialiased overflow-x-hidden selection:bg-brand-red selection:text-white bg-[var(--bg-body)] text-[var(--text-main)]">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5KP8F83T"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+  <div id="site-header"></div>
+
+  <main class="w-full relative">
+
+    <section class="section-block relative pt-32 pb-20">
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[650px] bg-brand-red/5 rounded-full blur-[160px] pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 relative z-10">
+
+        <article class="lg:col-span-8">
+
+          <nav aria-label="Breadcrumb" class="text-sm text-[var(--text-muted)]">
+            <ol class="flex items-center gap-2">
+              <li><a href="/en/" class="hover:text-brand-red transition-colors">Home</a></li>
+              <li><span class="text-[var(--text-muted)]">/</span></li>
+              <li><a href="/en/blog/" class="hover:text-brand-red transition-colors">Blog</a></li>
+              <li><span class="text-[var(--text-muted)]">/</span></li>
+              <li class="text-[var(--text-main)] font-semibold" aria-current="page">Performance Marketing</li>
+            </ol>
+          </nav>
+
+          <header class="mb-8 border-b border-gray-200 dark:border-white/10 pb-8">
+            <div class="flex flex-wrap items-center gap-4 text-xs font-bold tracking-widest uppercase text-[var(--text-muted)] mb-4">
+              <span class="text-brand-red">Metrics & Strategy</span>
+              <span>•</span>
+              <time datetime="2025-12-21">Oct 25, 2025</time>
+              <span>•</span>
+              <span>By Agustín Soria</span>
+              <span>•</span>
+              <span>8 min read</span>
+            </div>
+
+            <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mb-5 text-[var(--text-main)]">
+              What Are ROI and ROAS? Differences and Formulas to Avoid Losing Money
+            </h1>
+
+            <p class="text-lg text-[var(--text-muted)]">
+              It's the classic scenario: you open Ads Manager, see green numbers and think you've won. But when your accountant shows up at the end of the month, the numbers don't add up. At <strong>KA&SO</strong> we know that confusing "selling" (ROAS) with "earning" (ROI) is the number one mistake that sinks campaigns.
+            </p>
+          </header>
+
+          <figure class="my-8">
+            <img
+              src="/IMG/roi-vs-roas-cover.webp"
+              alt="ROI vs. ROAS comparison chart in digital marketing"
+              class="w-full rounded-2xl border border-gray-200 dark:border-white/10"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption class="text-xs text-[var(--text-muted)] mt-3">
+              A high ROAS doesn't always guarantee a positive ROI if margins are low.
+            </figcaption>
+          </figure>
+
+          <div class="post-prose text-[var(--text-muted)]">
+
+            <div class="p-6 bg-gray-50 dark:bg-white/5 rounded-xl border-l-4 border-brand-red mb-8">
+              <h3 class="text-lg font-bold text-[var(--text-main)] mb-2 mt-0">Quick Answer: ROI vs. ROAS</h3>
+              <p class="text-sm text-[var(--text-muted)] m-0">
+                 <strong>ROAS</strong> (Return on Ad Spend) measures the <em>efficiency</em> of your ads: how much gross revenue you generated for every dollar spent on advertising. <strong>ROI</strong> (Return on Investment) measures the business's real <em>profitability</em> : it considers net profit after subtracting all costs (product, agency, taxes, shipping). You can have a positive ROAS and still be losing money (negative ROI).
+              </p>
+            </div>
+
+            <h2 class="text-2xl font-bold text-[var(--text-main)]">What are ROI and ROAS?</h2>
+            <p>
+              Although both are performance indicators, they answer different questions. ROAS speaks to the marketing team ("How well are the ads working?"); ROI speaks to the business owner ("Are we really making money?").
+            </p>
+             
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-6">
+              <div class="p-5 rounded-lg border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-black/20">
+                <h4 class="text-brand-red font-bold text-lg mb-2">ROAS (Efficiency)</h4>
+                <p class="text-sm mb-3 text-[var(--text-muted)]">Focuses exclusively on the revenue generated by direct advertising.</p>
+                <code class="block bg-gray-200 dark:bg-black/40 p-2 rounded text-xs font-mono text-[var(--text-main)]">
+                  ROAS = Sales Revenue / Ad Spend
+                </code>
+              </div>
+              <div class="p-5 rounded-lg border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-black/20">
+                <h4 class="text-brand-red font-bold text-lg mb-2">ROI (Profitability)</h4>
+                <p class="text-sm mb-3 text-[var(--text-muted)]">Considers the "full picture" of the business, including margins and operating costs.</p>
+                <code class="block bg-gray-200 dark:bg-black/40 p-2 rounded text-xs font-mono text-[var(--text-main)]">
+                  ROI = ((Net Profit - Costs) / Costs) x 100
+                </code>
+              </div>
+            </div>
+
+            <h2 class="text-2xl font-bold text-[var(--text-main)]">What does ROI tell you?</h2>
+            <p>
+               <strong>ROI (Return On Investment)</strong> shows the financial health of your investment. A positive ROI means the campaign generated more money than it consumed (after paying for everything). A negative ROI is an immediate red flag.
+            </p>
+             
+            <h3 class="text-lg font-bold text-[var(--text-main)] mt-4">Realistic example:</h3>
+            <ul class="list-disc pl-5 space-y-2 text-[var(--text-muted)]">
+              <li>You sell sneakers for <strong>ARS 100,000</strong>.</li>
+              <li>Manufacturing + shipping + taxes cost <strong>ARS 60,000</strong>.</li>
+              <li>You spent <strong>ARS 20,000</strong> on advertising to sell that pair.</li>
+              <li>Your total cost is 80,000 (60k product + 20k ads).</li>
+            </ul>
+            <p class="mt-2 text-[var(--text-muted)]">
+              <strong>ROI calculation:</strong> ((100,000 - 80,000) / 80,000) x 100 = <strong>25%</strong>.
+              <br><em>Interpretation:</em> For every peso you put in overall, you got it back plus 25 cents of real extra profit.
+            </p>
+
+            <h2 class="text-2xl font-bold text-[var(--text-main)]">What is ROAS?</h2>
+            <p>
+               <strong>ROAS (Return on Ad Spend)</strong> is the favorite metric of platforms like Meta and Google. It shows the gross ability of your ads to generate revenue. It's expressed as a number (e.g. 4.0) or a percentage (400%).
+            </p>
+             <h3 class="text-lg font-bold text-[var(--text-main)] mt-4">Numerical example:</h3>
+            <ul class="list-disc pl-5 space-y-2 text-[var(--text-muted)]">
+              <li>You invested <strong>ARS 1,000,000</strong> in Google Ads.</li>
+              <li>Those ads generated sales of <strong>ARS 5,000,000</strong>.</li>
+            </ul>
+            <p class="mt-2 text-[var(--text-muted)]">
+              <strong>ROAS calculation:</strong> $5.000.000 / $1.000.000 = <strong>5 (or 500%)</strong>.
+              <br><em>Interpretation:</em> For every peso put into ads, 5 pesos came in. Careful! That doesn't mean you made money, because ROAS ignores how much it cost you to make the product.
+            </p>
+
+            <h2 class="text-2xl font-bold text-[var(--text-main)]">What is ROI and what is it for?</h2>
+            <p>
+              ROI is for making strategic business decisions, not just campaign decisions. While ROAS tells you which ad to pause, ROI tells you whether your business model is viable. It helps you:
+            </p>
+            <ul class="list-disc pl-5 space-y-2 text-[var(--text-muted)]">
+              <li>Decide your annual marketing budget.</li>
+              <li>Evaluate whether you can hire an agency or more staff.</li>
+              <li>Compare marketing's profitability with other departments.</li>
+            </ul>
+
+            <h2 class="text-2xl font-bold text-[var(--text-main)]">What's the ideal ROI?</h2>
+            <p>
+              This is the million-dollar question, and the honest answer is: <strong>it depends on your margin</strong>. There's no universal "ideal ROI". To evaluate your campaigns, though, you first need to know your <strong>break-even ROAS</strong>.
+            </p>
+            <p>
+              If your profit margin is low (e.g. electronics, 10%), you need a very high ROAS (10x) just to avoid losing money. If your margin is high (e.g. online courses, 80%), you're already profitable with a low ROAS (1.25x).
+            </p>
+
+            <div class="p-4 bg-white-500/10 border border-white-500/20 rounded-lg mt-4">
+              <p class="text-sm font-bold text-purple-800 dark:text-purple-400">
+                💡 Golden rule: Don't chase a magic industry number. Calculate your own break-even point: 1 / (profit margin %). That's your floor. Everything above it is profit.
+              </p>
+            </div>
+
+            <h2 class="text-2xl font-bold text-[var(--text-main)]">How to measure it right (no tricks)</h2>
+            <p>
+              For these numbers to be real, you need to set up technical measurement properly. At <strong>KA&SO</strong> we audit this often and find serious errors:
+            </p>
+            <ul class="list-disc pl-5 space-y-2 text-[var(--text-muted)]">
+              <li><strong>Attribution models:</strong> Do you give credit to the first click or the last? Google and Meta often both claim the same sales.</li>
+              <li><strong>Post-view conversions:</strong> Watch out for counting sales from people who only saw the ad but didn't click (view-through attribution); they tend to inflate ROAS.</li>
+              <li><strong>Hidden costs:</strong> When calculating ROI, don't forget to subtract the agency fee, the cost of tools and product returns.</li>
+            </ul>
+
+            <h2 class="text-2xl font-bold text-[var(--text-main)]">Checklist: Are your metrics telling the truth?</h2>
+            <ul class="space-y-2 bg-gray-50 dark:bg-black/20 p-6 rounded-xl border border-gray-200 dark:border-white/5 text-[var(--text-muted)]">
+              <li class="flex items-start gap-2"><i class="fas fa-check text-brand-red mt-1"></i> <span>Do you have the Conversions API (CAPI) set up in Meta?</span></li>
+              <li class="flex items-start gap-2"><i class="fas fa-check text-brand-red mt-1"></i> <span>Are you excluding sales tax (VAT) from ad spend in your internal calculations?</span></li>
+              <li class="flex items-start gap-2"><i class="fas fa-check text-brand-red mt-1"></i> <span>Is your "conversion value" in Google Ads the real ticket or an average?</span></li>
+              <li class="flex items-start gap-2"><i class="fas fa-check text-brand-red mt-1"></i> <span>Do you know your exact profit margin per product?</span></li>
+              <li class="flex items-start gap-2"><i class="fas fa-check text-brand-red mt-1"></i> <span>Do you subtract returns/cancellations from your monthly ROAS calculation?</span></li>
+            </ul>
+
+            <hr class="my-12" />
+
+            <h2 class="text-2xl font-bold text-[var(--text-main)]">Sources consulted</h2>
+            <ul class="space-y-3 text-sm text-[var(--text-muted)]">
+              <li>
+                <a class="text-brand-red font-semibold hover:underline" href="https://support.google.com/google-ads/answer/14090?hl=es" target="_blank" rel="noopener noreferrer">
+                  Google Ads Help: About return on investment (ROI)
+                </a>
+              </li>
+              <li>
+                <a class="text-brand-red font-semibold hover:underline" href="https://www.shopify.com/es/blog/roas" target="_blank" rel="noopener noreferrer">
+                  Shopify: What ROAS is and how to calculate it for your store
+                </a>
+              </li>
+              <li>
+                <a class="text-brand-red font-semibold hover:underline" href="https://www.investopedia.com/terms/r/returnoninvestment.asp" target="_blank" rel="noopener noreferrer">
+                  Investopedia: Return on Investment (ROI) Formula
+                </a>
+              </li>
+              <li>
+                 <a class="text-brand-red font-semibold hover:underline" href="https://www.bigcommerce.com/ecommerce-answers/what-is-roas-return-on-ad-spend/" target="_blank" rel="noopener noreferrer">
+                  BigCommerce: What is ROAS? Calculation & Definition
+                </a>
+              </li>
+            </ul>
+
+          </div>
+
+          <section class="mt-16 p-10 rounded-2xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 shadow-sm dark:shadow-none">
+            <h2 class="text-2xl font-bold text-[var(--text-main)] mb-4">
+              Your campaigns sell, but your bank balance isn't growing?
+            </h2>
+            <p class="text-[var(--text-muted)]">
+              At <strong>KA&SO</strong> we don't promise magic ROAS. We analyze your real data, set up measurement correctly and optimize for profitability (ROI), not just clicks.
+            </p>
+            <div class="btn-row mt-6">
+              <a href="/en/contact" class="btn-cta btn-cta--primary">
+                <span>Request an express diagnosis</span>
+                <i class="fas fa-arrow-right text-xs"></i>
+              </a>
+              <a href="/en/#servicios" class="btn-cta btn-cta--secondary">
+                <span>See how we work</span>
+                <i class="fas fa-arrow-right text-xs"></i>
+              </a>
+            </div>
+          </section>
+
+        </article>
+
+        <aside class="lg:col-span-4 lg:self-start lg:sticky lg:top-32 h-fit">
+          <div class="lg:sticky lg:top-32">
+
+            <div class="rounded-2xl p-8 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 shadow-lg dark:shadow-[0_0_30px_rgba(0,0,0,0.25)]">
+              <p class="text-xs font-bold tracking-widest uppercase text-[var(--text-muted)] mb-3">
+                Key Takeaways
+              </p>
+
+              <h3 class="text-xl font-bold text-[var(--text-main)] mb-3">
+                Executive Summary
+              </h3>
+
+              <div class="space-y-4 my-6">
+                <div class="flex gap-3">
+                  <div class="flex-shrink-0 w-8 h-8 rounded-full bg-gray-100 dark:bg-white/5 flex items-center justify-center border border-gray-200 dark:border-white/10">
+                    <span class="text-brand-red font-bold text-xs">1</span>
+                  </div>
+                  <div>
+                    <h4 class="text-[var(--text-main)] font-bold text-xs mb-1">ROAS = Efficiency</h4>
+                    <p class="text-xs text-[var(--text-muted)]">
+                      Measures gross revenue over ad spend. Ideal for optimizing daily campaigns.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex gap-3">
+                  <div class="flex-shrink-0 w-8 h-8 rounded-full bg-gray-100 dark:bg-white/5 flex items-center justify-center border border-gray-200 dark:border-white/10">
+                    <span class="text-brand-red font-bold text-xs">2</span>
+                  </div>
+                  <div>
+                    <h4 class="text-[var(--text-main)] font-bold text-xs mb-1">ROI = Business</h4>
+                    <p class="text-xs text-[var(--text-muted)]">
+                      Measures real net profit after costs. It's the metric the owner cares about.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex gap-3">
+                  <div class="flex-shrink-0 w-8 h-8 rounded-full bg-gray-100 dark:bg-white/5 flex items-center justify-center border border-gray-200 dark:border-white/10">
+                    <span class="text-brand-red font-bold text-xs">3</span>
+                  </div>
+                  <div>
+                    <h4 class="text-[var(--text-main)] font-bold text-xs mb-1">Watch Your Margin</h4>
+                    <p class="text-xs text-[var(--text-muted)]">
+                      With low margins, you need a very high ROAS to avoid losing money (negative ROI).
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <a href="/en/contact"
+                 class="block w-full text-center py-3 rounded-full bg-brand-red text-white font-bold text-sm hover:shadow-[0_0_20px_rgba(190,24,37,0.35)] transition-all">
+                Audit my Campaigns
+              </a>
+
+            </div>
+
+             <div class="mt-8 p-6 rounded-2xl border border-gray-200 dark:border-white/5 bg-gray-50 dark:bg-black/20">
+              <h4 class="text-sm font-bold text-[var(--text-main)] mb-4">Did you know?</h4>
+              <p class="text-xs text-[var(--text-muted)] mb-3">
+                Many platforms use <strong>"view-through" attribution</strong> models by default.
+              </p>
+              <p class="text-xs text-[var(--text-muted)] pl-2 border-l border-brand-red">
+                This means that if someone saw your ad, didn't click, but bought organically the next day, the platform takes credit for the sale, artificially inflating your ROAS.
+              </p>
+            </div>
+
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

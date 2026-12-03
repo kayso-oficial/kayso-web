@@ -6,10 +6,10 @@ import { generarBlog } from "./scripts/blog.mjs";
 // 1) Antes de arrancar, armamos el blog desde contenido/blog/*.md
 generarBlog();
 
-// 2) Todas las páginas .html de la raíz y de blog/ entran solas al build.
+// 2) Todas las páginas .html de la raíz, de blog/, de en/ y de en/blog/ (inglés) entran solas al build.
 //    (Ya no hace falta agregar cada artículo nuevo a mano en esta lista.)
 const paginas = {};
-for (const carpeta of ["", "blog"]) {
+for (const carpeta of ["", "blog", "en", "en/blog"]) {
   for (const f of fs.readdirSync(resolve(__dirname, carpeta || "."))) {
     if (!f.endsWith(".html")) continue;
     const nombre = (carpeta ? carpeta + "/" : "") + f.replace(/\.html$/, "");
@@ -30,6 +30,10 @@ function blogEnVivo() {
       server.middlewares.use((req, res, next) => {
         if (req.url === "/blog" || req.url?.startsWith("/blog?")) {
           res.writeHead(301, { Location: req.url.replace("/blog", "/blog/") });
+          return res.end();
+        }
+        if (req.url === "/en/blog" || req.url?.startsWith("/en/blog?")) {
+          res.writeHead(301, { Location: req.url.replace("/en/blog", "/en/blog/") });
           return res.end();
         }
         next();

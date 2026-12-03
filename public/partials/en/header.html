@@ -1,0 +1,137 @@
+<header class="fixed top-0 w-full z-50 transition-all duration-300">
+  <div class="crystal-glass rounded-b-2xl mx-2 md:mx-6 px-4 md:px-6 py-3 md:py-4 flex justify-between items-center">
+
+    <!-- LOGO -->
+    <a href="/en/" aria-label="Back to home"
+       class="flex items-center gap-2 group hover:opacity-80 transition-opacity">
+      <img src="/IMG/LOGOLETRA.webp?v=2" alt="Logo KA&SO" class="h-4 w-auto">
+    </a>
+
+    <!-- LADO DERECHO -->
+    <div class="flex items-center gap-3">
+
+      <!-- TOGGLE TEMA MOBILE -->
+      <button
+        id="mobile-theme-toggle"
+        data-theme-toggle
+        aria-label="Switch dark or light theme"
+        class="md:hidden theme-pill"
+      >
+        <i class="fas fa-moon theme-toggle-icon theme-toggle-icon--moon"></i>
+        <i class="fas fa-sun theme-toggle-icon theme-toggle-icon--sun text-yellow-500"></i>
+      </button>
+
+      <!-- IDIOMA MOBILE (mundito): tocás y elegís el idioma -->
+      <div class="lang-menu lang-menu--mobile" data-lang-menu>
+          <button type="button" class="lang-menu__btn" aria-haspopup="true" aria-expanded="false" aria-label="Change language">
+            <svg class="lang-menu__globe" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span class="lang-menu__code" data-lang-current>ES</span>
+          </button>
+          <div class="lang-menu__panel" role="menu" hidden>
+            <p class="lang-menu__title">Language</p>
+            <a href="/en/" data-lang-link="es" hreflang="es" lang="es" role="menuitem" class="lang-menu__item">Español</a>
+            <a href="/en/" data-lang-link="en" hreflang="en" lang="en" role="menuitem" class="lang-menu__item">English</a>
+          </div>
+        </div>
+
+      <!-- BOTÓN CONTACTO MOBILE -->
+      <a
+        href="/en/contact"
+        data-nav="contacto"
+        class="nav-cta md:hidden text-xs font-semibold px-4 py-1.5 rounded-full bg-white text-black shadow-sm hover:shadow-[0_0_12px_rgba(255,255,255,0.4)] transition-all nav-link"
+      >
+        Contact
+      </a>
+
+      <!-- NAV DESKTOP -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold tracking-wide">
+
+        <!-- TOGGLE TEMA DESKTOP -->
+        <button
+          id="theme-toggle"
+          data-theme-toggle
+          aria-label="Switch dark or light theme"
+          class="p-2 rounded-full hover:bg-white/10 transition-colors"
+        >
+          <i class="fas fa-moon theme-toggle-icon theme-toggle-icon--moon"></i>
+          <i class="fas fa-sun theme-toggle-icon theme-toggle-icon--sun text-yellow-500"></i>
+        </button>
+
+        <a href="/en/" data-nav="inicio" class="relative group nav-link">
+          <span class="group-hover:text-brand-red transition-colors">Home</span>
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-red transition-all duration-300 group-hover:w-full"></span>
+        </a>
+
+        <!-- SERVICIOS (dropdown) -->
+        <div class="relative group cursor-pointer h-full flex items-center">
+          <a href="/en/#servicios" data-nav="servicios" class="relative nav-link">
+            <span class="group-hover:text-brand-red transition-colors py-2">Services</span>
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-red transition-all duration-300 group-hover:w-full"></span>
+          </a>
+
+          <div class="absolute top-full left-1/2 -translate-x-1/2 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2">
+            <div class="crystal-glass rounded-xl p-4 w-48 flex flex-col gap-2 text-sm">
+              <a href="/en/web-development" data-nav="desarrollo-web" class="block px-3 py-2 rounded hover:bg-brand-red hover:text-white transition-colors nav-link">Web Development</a>
+              <a href="/en/digital-branding" data-nav="branding-digital" class="block px-3 py-2 rounded hover:bg-brand-red hover:text-white transition-colors nav-link">Digital Branding</a>
+              <a href="/en/social-media" data-nav="redes-sociales" class="block px-3 py-2 rounded hover:bg-brand-red hover:text-white transition-colors nav-link">Social Media</a>
+              <a href="/en/advertising" data-nav="publicidad" class="block px-3 py-2 rounded hover:bg-brand-red hover:text-white transition-colors nav-link">Advertising</a>
+            </div>
+          </div>
+        </div>
+
+        <a href="/en/#somos" data-nav="nosotros" class="group hover:text-brand-red transition-colors nav-link">About us</a>
+
+        <!-- BLOG -->
+        <a href="/en/blog/" data-nav="blog" class="group hover:text-brand-red transition-colors nav-link">Blog</a>
+
+        <!-- IDIOMA DESKTOP (mundito): hacés clic y elegís el idioma -->
+        <div class="lang-menu lang-menu--desktop" data-lang-menu>
+          <button type="button" class="lang-menu__btn" aria-haspopup="true" aria-expanded="false" aria-label="Change language">
+            <svg class="lang-menu__globe" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span class="lang-menu__code" data-lang-current>ES</span>
+          </button>
+          <div class="lang-menu__panel" role="menu" hidden>
+            <p class="lang-menu__title">Language</p>
+            <a href="/en/" data-lang-link="es" hreflang="es" lang="es" role="menuitem" class="lang-menu__item">Español</a>
+            <a href="/en/" data-lang-link="en" hreflang="en" lang="en" role="menuitem" class="lang-menu__item">English</a>
+          </div>
+        </div>
+
+        <a href="/en/contact" data-nav="contacto"
+           class="nav-cta bg-white text-black px-6 py-2.5 rounded-lg font-bold hover:shadow-[0_0_15px_rgba(255,255,255,0.4)] transition-all transform hover:-translate-y-0.5 nav-link">
+          Contact
+        </a>
+      </nav>
+
+      <!-- BOTÓN HAMBURGUESA MOBILE -->
+      <button id="mobile-menu-btn" aria-label="Open menu" class="md:hidden text-2xl">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- MENÚ MOBILE -->
+  <div id="mobile-menu" class="md:hidden fixed inset-0 bg-black/95 backdrop-blur-xl z-40 transform translate-x-full transition-transform duration-300 flex flex-col items-center justify-center gap-8">
+
+    <button id="close-mobile-menu" aria-label="Close menu" class="absolute top-8 right-8 text-3xl text-white">
+      <i class="fas fa-times"></i>
+    </button>
+
+    <a href="/en/" data-nav="inicio" class="text-2xl font-bold text-white mobile-link nav-link">Home</a>
+
+    <div class="flex flex-col items-center gap-2">
+      <a href="/en/#servicios" data-nav="servicios" class="text-2xl font-bold text-white mobile-link nav-link">Services</a>
+      <a href="/en/web-development" data-nav="desarrollo-web" class="text-lg text-white/80 mobile-link nav-link">Web Development</a>
+      <a href="/en/digital-branding" data-nav="branding-digital" class="text-lg text-white/80 mobile-link nav-link">Digital Branding</a>
+      <a href="/en/social-media" data-nav="redes-sociales" class="text-lg text-white/80 mobile-link nav-link">Social Media</a>
+      <a href="/en/advertising" data-nav="publicidad" class="text-lg text-white/80 mobile-link nav-link">Advertising</a>
+    </div>
+
+    <a href="/en/#somos" data-nav="nosotros" class="text-2xl font-bold text-white mobile-link nav-link">About us</a>
+
+    <!-- BLOG -->
+    <a href="/en/blog/" data-nav="blog" class="text-2xl font-bold text-white mobile-link nav-link">Blog</a>
+
+    <a href="/en/contact" data-nav="contacto" class="text-2xl font-bold text-brand-red mobile-link nav-link">Contact</a>
+  </div>
+</header>

@@ -1,96 +1,339 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://kayso.com.ar/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/"/>
+  </url>
+  <url>
+    <loc>https://kayso.com.ar/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/"/>
   </url>
   <url>
     <loc>https://kayso.com.ar/desarrollo-web</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/desarrollo-web"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/web-development"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/desarrollo-web"/>
+  </url>
+  <url>
+    <loc>https://kayso.com.ar/en/web-development</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/desarrollo-web"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/web-development"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/desarrollo-web"/>
   </url>
   <url>
     <loc>https://kayso.com.ar/branding-digital</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/branding-digital"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/digital-branding"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/branding-digital"/>
+  </url>
+  <url>
+    <loc>https://kayso.com.ar/en/digital-branding</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/branding-digital"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/digital-branding"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/branding-digital"/>
   </url>
   <url>
     <loc>https://kayso.com.ar/redes-sociales</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/redes-sociales"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/social-media"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/redes-sociales"/>
+  </url>
+  <url>
+    <loc>https://kayso.com.ar/en/social-media</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/redes-sociales"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/social-media"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/redes-sociales"/>
   </url>
   <url>
     <loc>https://kayso.com.ar/publicidad</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/publicidad"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/advertising"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/publicidad"/>
+  </url>
+  <url>
+    <loc>https://kayso.com.ar/en/advertising</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/publicidad"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/advertising"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/publicidad"/>
   </url>
   <url>
     <loc>https://kayso.com.ar/contacto</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/contacto"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/contacto"/>
+  </url>
+  <url>
+    <loc>https://kayso.com.ar/en/contact</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/contacto"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/contacto"/>
   </url>
   <url>
     <loc>https://kayso.com.ar/blog/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/"/>
+  </url>
+  <url>
+    <loc>https://kayso.com.ar/en/blog/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/"/>
   </url>
   <url>
     <loc>https://kayso.com.ar/blog/automatizar-carrouseles-gems</loc>
     <lastmod>2026-02-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/automatizar-carrouseles-gems"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/automate-carousels-gemini-gems"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/automatizar-carrouseles-gems"/>
+  </url>
+  <url>
+    <loc>https://kayso.com.ar/en/blog/automate-carousels-gemini-gems</loc>
+    <lastmod>2026-02-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/automatizar-carrouseles-gems"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/automate-carousels-gemini-gems"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/automatizar-carrouseles-gems"/>
   </url>
   <url>
     <loc>https://kayso.com.ar/blog/ugc-2026-guia-estrategia-ia</loc>
     <lastmod>2026-02-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/ugc-2026-guia-estrategia-ia"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/ugc-2026-ai-strategy-guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/ugc-2026-guia-estrategia-ia"/>
+  </url>
+  <url>
+    <loc>https://kayso.com.ar/en/blog/ugc-2026-ai-strategy-guide</loc>
+    <lastmod>2026-02-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/ugc-2026-guia-estrategia-ia"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/ugc-2026-ai-strategy-guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/ugc-2026-guia-estrategia-ia"/>
   </url>
   <url>
     <loc>https://kayso.com.ar/blog/objetos-que-hablan-ia</loc>
     <lastmod>2026-01-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/objetos-que-hablan-ia"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/talking-objects-ai-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/objetos-que-hablan-ia"/>
+  </url>
+  <url>
+    <loc>https://kayso.com.ar/en/blog/talking-objects-ai-prompts</loc>
+    <lastmod>2026-01-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/objetos-que-hablan-ia"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/talking-objects-ai-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/objetos-que-hablan-ia"/>
   </url>
   <url>
     <loc>https://kayso.com.ar/blog/instagram-updates-enero-2026</loc>
     <lastmod>2026-01-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/instagram-updates-enero-2026"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/instagram-updates-january-2026"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/instagram-updates-enero-2026"/>
+  </url>
+  <url>
+    <loc>https://kayso.com.ar/en/blog/instagram-updates-january-2026</loc>
+    <lastmod>2026-01-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/instagram-updates-enero-2026"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/instagram-updates-january-2026"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/instagram-updates-enero-2026"/>
   </url>
   <url>
     <loc>https://kayso.com.ar/blog/guia-construccion-agentes-ia</loc>
     <lastmod>2026-01-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/guia-construccion-agentes-ia"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/guide-to-building-ai-agents"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/guia-construccion-agentes-ia"/>
+  </url>
+  <url>
+    <loc>https://kayso.com.ar/en/blog/guide-to-building-ai-agents</loc>
+    <lastmod>2026-01-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/guia-construccion-agentes-ia"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/guide-to-building-ai-agents"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/guia-construccion-agentes-ia"/>
   </url>
   <url>
     <loc>https://kayso.com.ar/blog/guia-ingenieria-prompts-google</loc>
     <lastmod>2026-01-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/guia-ingenieria-prompts-google"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/google-prompt-engineering-guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/guia-ingenieria-prompts-google"/>
+  </url>
+  <url>
+    <loc>https://kayso.com.ar/en/blog/google-prompt-engineering-guide</loc>
+    <lastmod>2026-01-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/guia-ingenieria-prompts-google"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/google-prompt-engineering-guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/guia-ingenieria-prompts-google"/>
   </url>
   <url>
     <loc>https://kayso.com.ar/blog/marketing-trends-2026-meltwater</loc>
     <lastmod>2026-01-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/marketing-trends-2026-meltwater"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/marketing-trends-2026-meltwater"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/marketing-trends-2026-meltwater"/>
+  </url>
+  <url>
+    <loc>https://kayso.com.ar/en/blog/marketing-trends-2026-meltwater</loc>
+    <lastmod>2026-01-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/marketing-trends-2026-meltwater"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/marketing-trends-2026-meltwater"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/marketing-trends-2026-meltwater"/>
   </url>
   <url>
     <loc>https://kayso.com.ar/blog/estudio-redes-sociales-2026-metricool</loc>
     <lastmod>2025-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/estudio-redes-sociales-2026-metricool"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/social-media-study-2026-metricool"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/estudio-redes-sociales-2026-metricool"/>
+  </url>
+  <url>
+    <loc>https://kayso.com.ar/en/blog/social-media-study-2026-metricool</loc>
+    <lastmod>2025-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/estudio-redes-sociales-2026-metricool"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/social-media-study-2026-metricool"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/estudio-redes-sociales-2026-metricool"/>
   </url>
   <url>
     <loc>https://kayso.com.ar/blog/perplexity-at-work-guia-pdf-espanol</loc>
     <lastmod>2025-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/perplexity-at-work-guia-pdf-espanol"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/perplexity-at-work-guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/perplexity-at-work-guia-pdf-espanol"/>
+  </url>
+  <url>
+    <loc>https://kayso.com.ar/en/blog/perplexity-at-work-guide</loc>
+    <lastmod>2025-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/perplexity-at-work-guia-pdf-espanol"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/perplexity-at-work-guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/perplexity-at-work-guia-pdf-espanol"/>
   </url>
   <url>
     <loc>https://kayso.com.ar/blog/google-gems-guia-negocios</loc>
     <lastmod>2025-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/google-gems-guia-negocios"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/google-gems-business-guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/google-gems-guia-negocios"/>
+  </url>
+  <url>
+    <loc>https://kayso.com.ar/en/blog/google-gems-business-guide</loc>
+    <lastmod>2025-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/google-gems-guia-negocios"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/google-gems-business-guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/google-gems-guia-negocios"/>
   </url>
   <url>
     <loc>https://kayso.com.ar/blog/financiacion-es-producto</loc>
     <lastmod>2025-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/financiacion-es-producto"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/financing-is-the-product"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/financiacion-es-producto"/>
+  </url>
+  <url>
+    <loc>https://kayso.com.ar/en/blog/financing-is-the-product</loc>
+    <lastmod>2025-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/financiacion-es-producto"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/financing-is-the-product"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/financiacion-es-producto"/>
   </url>
   <url>
     <loc>https://kayso.com.ar/blog/que-son-roi-y-roas</loc>
     <lastmod>2025-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/que-son-roi-y-roas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/what-are-roi-and-roas"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/que-son-roi-y-roas"/>
+  </url>
+  <url>
+    <loc>https://kayso.com.ar/en/blog/what-are-roi-and-roas</loc>
+    <lastmod>2025-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/que-son-roi-y-roas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/what-are-roi-and-roas"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/que-son-roi-y-roas"/>
   </url>
   <url>
     <loc>https://kayso.com.ar/blog/que-hace-un-community-manager</loc>
     <lastmod>2025-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/que-hace-un-community-manager"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/what-does-a-community-manager-do"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/que-hace-un-community-manager"/>
+  </url>
+  <url>
+    <loc>https://kayso.com.ar/en/blog/what-does-a-community-manager-do</loc>
+    <lastmod>2025-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/que-hace-un-community-manager"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/what-does-a-community-manager-do"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/que-hace-un-community-manager"/>
   </url>
   <url>
     <loc>https://kayso.com.ar/blog/google-jarvis-seo</loc>
     <lastmod>2025-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/google-jarvis-seo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/google-jarvis-seo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/google-jarvis-seo"/>
+  </url>
+  <url>
+    <loc>https://kayso.com.ar/en/blog/google-jarvis-seo</loc>
+    <lastmod>2025-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/google-jarvis-seo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/google-jarvis-seo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/google-jarvis-seo"/>
   </url>
   <url>
     <loc>https://kayso.com.ar/blog/instagram-reels-20min</loc>
     <lastmod>2025-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/instagram-reels-20min"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/instagram-20-minute-reels"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/instagram-reels-20min"/>
+  </url>
+  <url>
+    <loc>https://kayso.com.ar/en/blog/instagram-20-minute-reels</loc>
+    <lastmod>2025-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/instagram-reels-20min"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/instagram-20-minute-reels"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/instagram-reels-20min"/>
   </url>
   <url>
     <loc>https://kayso.com.ar/blog/caso-meli-navidad</loc>
     <lastmod>2025-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/caso-meli-navidad"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/mercado-libre-christmas-case-study"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/caso-meli-navidad"/>
+  </url>
+  <url>
+    <loc>https://kayso.com.ar/en/blog/mercado-libre-christmas-case-study</loc>
+    <lastmod>2025-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/caso-meli-navidad"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/mercado-libre-christmas-case-study"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/caso-meli-navidad"/>
   </url>
   <url>
     <loc>https://kayso.com.ar/blog/tendencias-2025</loc>
     <lastmod>2025-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/tendencias-2025"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/marketing-trends-2025"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/tendencias-2025"/>
+  </url>
+  <url>
+    <loc>https://kayso.com.ar/en/blog/marketing-trends-2025</loc>
+    <lastmod>2025-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/tendencias-2025"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/marketing-trends-2025"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/tendencias-2025"/>
   </url>
   <url>
     <loc>https://kayso.com.ar/blog/navidad</loc>
     <lastmod>2025-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/navidad"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/ai-christmas-campaigns-2025"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/navidad"/>
+  </url>
+  <url>
+    <loc>https://kayso.com.ar/en/blog/ai-christmas-campaigns-2025</loc>
+    <lastmod>2025-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/navidad"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/ai-christmas-campaigns-2025"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/navidad"/>
   </url>
 </urlset>

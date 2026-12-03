@@ -5,14 +5,16 @@ export async function loadPartials() {
 
   const headerEl = document.getElementById("site-header");
   const footerEl = document.getElementById("site-footer");
+  // Páginas en inglés (<html lang="en">) usan los partials de /partials/en/
+  const carpeta = document.documentElement.lang.startsWith("en") ? "partials/en" : "partials";
 
   try {
     if (headerEl) {
-      const r = await fetch(`${base}partials/header.html`);
+      const r = await fetch(`${base}${carpeta}/header.html`);
       headerEl.innerHTML = await r.text();
     }
     if (footerEl) {
-      const r = await fetch(`${base}partials/footer.html`);
+      const r = await fetch(`${base}${carpeta}/footer.html`);
       footerEl.innerHTML = await r.text();
     }
   } catch (err) {

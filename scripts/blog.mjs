@@ -25,6 +25,24 @@ const MARCA_GENERADO = "GENERADO AUTOMÁTICAMENTE desde contenido/blog/";
 
 // Páginas fijas que van al sitemap (además de los artículos)
 const PAGINAS_FIJAS = ["/", "/desarrollo-web", "/branding-digital", "/redes-sociales", "/publicidad", "/contacto", "/blog/"];
+// Páginas en inglés: se buscan solas en en/ y en/blog/. Cada una dice en su <head>
+// cuál es su versión en español (<link rel="alternate" hreflang="es">), así que
+// para sumar una página traducida al sitemap alcanza con crearla ahí.
+function paresIngles() {
+  const pares = {};
+  for (const carpeta of ["en", path.join("en", "blog")]) {
+    const dir = path.join(ROOT, carpeta);
+    if (!fs.existsSync(dir)) continue;
+    for (const f of fs.readdirSync(dir)) {
+      if (!f.endsWith(".html")) continue;
+      const html = fs.readFileSync(path.join(dir, f), "utf8");
+      const es = (html.match(/hreflang="es" href="https:\/\/kayso\.com\.ar([^"]*)"/) || [])[1];
+      const en = (html.match(/hreflang="en" href="https:\/\/kayso\.com\.ar([^"]*)"/) || [])[1];
+      if (es && en) pares[es] = en;
+    }
+  }
+  return pares;
+}
 
 const MESES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
 
@@ -290,14 +308,27 @@ export function generarBlog() {
     console.warn("⚠️  [blog] No encontré las marcas <!-- TARJETAS:INICIO --> / <!-- TARJETAS:FIN --> en blog/index.html");
   }
 
-  // 4) Sitemap
+  // 4) Sitemap (con la versión en inglés de cada página, si existe)
+  const PARES_EN = paresIngles();
+  const fechas = Object.fromEntries(posts.map((p) => [`/blog/${p.slug}`, p.fecha.iso]));
   const urls = [
-    ...PAGINAS_FIJAS.map((u) => `  <url>\n    <loc>${SITIO}${u}</loc>\n  </url>`),
-    ...posts.map((p) => `  <url>\n    <loc>${SITIO}/blog/${p.slug}</loc>\n    <lastmod>${p.fecha.iso}</lastmod>\n  </url>`),
+    ...[...PAGINAS_FIJAS, ...posts.map((p) => `/blog/${p.slug}`)].flatMap((u) => {
+      const en = PARES_EN[u];
+      const lm = fechas[u] ? `\n    <lastmod>${fechas[u]}</lastmod>` : "";
+      if (!en) return [`  <url>\n    <loc>${SITIO}${u}</loc>${lm}\n  </url>`];
+      const alt =
+        `\n    <xhtml:link rel="alternate" hreflang="es" href="${SITIO}${u}"/>` +
+        `\n    <xhtml:link rel="alternate" hreflang="en" href="${SITIO}${en}"/>` +
+        `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${SITIO}${u}"/>`;
+      return [
+        `  <url>\n    <loc>${SITIO}${u}</loc>${lm}${alt}\n  </url>`,
+        `  <url>\n    <loc>${SITIO}${en}</loc>${lm}${alt}\n  </url>`,
+      ];
+    }),
   ];
   escribirSiCambia(
     path.join(ROOT, "public", "sitemap.xml"),
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`
   );
 
   console.log(`✅ [blog] ${posts.length} artículos (${generados.size} desde Markdown)`);

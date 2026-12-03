@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" class="scroll-smooth">
+<head>
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-5KP8F83T');</script>
+    
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Prompt Engineering: A Practical Guide and Advanced Techniques | KA&SO</title>
+    <meta name="description" content="Master prompt engineering with Google's official techniques. Learn about Chain-of-Thought, ReAct, temperature settings and structured JSON outputs." />
+    <meta name="keywords" content="Prompt Engineering, Ingeniería de Prompts, Chain of Thought, ReAct, LLM Tuning, Google Gemini, JSON Schemas" />
+    
+    <link rel="canonical" href="https://kayso.com.ar/en/blog/google-prompt-engineering-guide" />
+    <link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/guia-ingenieria-prompts-google" />
+    <link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/google-prompt-engineering-guide" />
+    <link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/guia-ingenieria-prompts-google" />
+    <link rel="icon" href="/favicon.ico?v=999" sizes="any">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="/styles.css" />
+
+    <script>
+      (function () {
+        try {
+          const saved = localStorage.getItem("theme");
+          if (saved === "light" || saved === "dark") {
+            document.documentElement.setAttribute("data-theme", saved);
+          }
+        } catch (e) {}
+      })();
+    </script>
+</head>
+
+<body class="font-sans antialiased selection:bg-brand-red selection:text-white bg-[var(--bg-body)] text-[var(--text-main)]">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5KP8F83T"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div id="site-header"></div>
+
+  <main class="w-full relative">
+
+    <section class="section-block relative pt-32 pb-20">
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[650px] bg-brand-red/5 rounded-full blur-[160px] pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 relative z-10">
+
+        <article class="lg:col-span-8">
+
+          <nav aria-label="Breadcrumb" class="text-sm text-[var(--text-muted)]">
+            <ol class="flex items-center gap-2">
+              <li><a href="/en/" class="hover:text-brand-red transition-colors">Home</a></li>
+              <li><span class="text-white/20">/</span></li>
+              <li><a href="/en/blog/" class="hover:text-brand-red transition-colors">Blog</a></li>
+              <li><span class="text-white/20">/</span></li>
+              <li class="text-[var(--text-main)] font-semibold" aria-current="page">Development & AI</li>
+            </ol>
+          </nav>
+
+          <header class="mb-8 border-b border-white/10 pb-8">
+            <div class="flex flex-wrap items-center gap-4 text-xs font-bold tracking-widest uppercase text-[var(--text-muted)] mb-4">
+              <span class="text-brand-red">Technical Guides</span>
+              <span>•</span>
+              <time datetime="2026-01-06">Jan 06, 2026</time>
+              <span>•</span>
+              <span>By the KA&SO Dev Team</span>
+              <span>•</span>
+              <span>10 min read</span>
+            </div>
+
+            <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mb-5 text-[var(--text-main)]">
+              Prompt Engineering: Google's Practical Guide
+            </h1>
+
+            <p class="text-lg text-[var(--text-muted)]">
+              You don't need to be a data scientist to write a good prompt, but you do need technique. We break down Google's official whitepaper on how to configure outputs, structure context and use advanced reasoning in LLMs.
+            </p>
+          </header>
+
+          <figure class="my-8">
+            <img
+              src="/IMG/cover-prompt-engineering-google.webp"
+              alt="Flowchart of a Tree of Thoughts in prompt engineering"
+              class="w-full rounded-2xl border border-white/10"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption class="text-xs text-[var(--text-muted)] mt-3">
+              Source: "Prompt Engineering" whitepaper, Google.
+            </figcaption>
+          </figure>
+
+          <div class="post-prose text-[var(--text-muted)]">
+
+            <p>
+              Prompt engineering is much more than typing a sentence into a chat; it's an iterative process of design, testing and tuning. Large Language Models (LLMs) are prediction engines: they take input text and calculate the most likely token (piece of a word) to continue the sequence.
+            </p>
+            <p>
+              In this guide, based on Google's technical documentation, we break down how to control these predictions to go from generic answers to precise engineering solutions.
+            </p>
+
+            <h2 class="text-2xl font-bold text-[var(--text-main)] mt-8 mb-4">Output Configuration: Controlling the Engine</h2>
+            <p>
+              Before writing a single word, you need to understand the parameters that control the model's "creativity". If you use the Gemini API or Vertex AI, this is crucial:
+            </p>
+            <ul class="list-disc pl-5 space-y-2 mb-6">
+                <li><strong>Temperature:</strong> Controls randomness. A low temperature (close to 0) makes the model deterministic (ideal for code or math). A high temperature encourages diversity and creativity, but increases the risk of hallucinations.</li>
+                <li><strong>Top-K and Top-P:</strong> They're selection filters. <em>Top-K</em> picks from the K most likely tokens (e.g. the top 3). <em>Top-P</em> selects the smallest set of tokens whose cumulative probability doesn't exceed a value P (e.g. 0.95). Playing with these values adjusts how "obvious" or "unexpected" the next word will be.</li>
+            </ul>
+
+            <h2 class="text-2xl font-bold text-[var(--text-main)] mt-8 mb-4">Essential Prompting Techniques</h2>
+            
+            <h3 class="text-xl font-semibold text-[var(--text-main)] mt-6 mb-3">1. Zero-shot vs. Few-shot</h3>
+            <p>
+              The most basic approach is <strong>Zero-shot</strong>: simply asking for what you want without examples. For complex tasks, however, the gold standard is <strong>Few-shot prompting</strong>: giving the model 3 to 5 examples of the desired input/output before your actual request. This teaches the model the pattern, format and style to imitate.
+            </p>
+
+            <h3 class="text-xl font-semibold text-[var(--text-main)] mt-6 mb-3">2. System, Context and Role</h3>
+            <p>
+              A robust structure splits the prompt into three layers:
+            </p>
+            <ul class="list-disc pl-5 space-y-2 mb-6">
+                <li><strong>System prompt:</strong> Defines the "big picture" and the non-negotiable rules (e.g. "You're a Python expert, return only JSON code").</li>
+                <li><strong>Context:</strong> Background information relevant to the current task.</li>
+                <li><strong>Role:</strong> Assigning an identity (e.g. "Act as a sarcastic tour guide") helps the model adjust its tone and vocabulary.</li>
+            </ul>
+
+            <h2 class="text-2xl font-bold text-[var(--text-main)] mt-8 mb-4">Advanced Reasoning</h2>
+            <p>
+              When models fail at logic or math, it's not for lack of knowledge but of process.
+            </p>
+            
+            <h3 class="text-xl font-semibold text-[var(--text-main)] mt-6 mb-3">Chain-of-Thought (CoT)</h3>
+            <p>
+              This technique forces the model to generate "intermediate reasoning steps" before giving the final answer. It's as simple as adding "Let's think step by step" at the end of the prompt, or giving examples where the logic is broken down. This dramatically improves accuracy on arithmetic or logic problems.
+            </p>
+
+            <h3 class="text-xl font-semibold text-[var(--text-main)] mt-6 mb-3">ReAct (Reason & Act)</h3>
+            <p>
+              ReAct is the paradigm that lets LLMs act as agents. It combines verbal reasoning with external tools (like a Google search or running Python code). The model "thinks" about what it needs, "acts" (runs a search), "observes" the result and thinks again.
+            </p>
+
+            <h2 class="text-2xl font-bold text-[var(--text-main)] mt-8 mb-4">Automation and Structured Outputs</h2>
+            <p>
+              To integrate LLMs into real software, free text is a problem. The best practice is to force outputs in <strong>JSON</strong> by defining a clear schema in the prompt. This makes parsing easier and reduces hallucinations. There's also Automatic Prompt Engineering (APE), where we use one LLM to write and optimize the prompts of another LLM.
+            </p>
+
+            <div class="my-12 p-8 rounded-2xl crystal-glass border border-white/5">
+              <h3 class="text-xl font-bold text-[var(--text-main)] mb-4">
+                <i class="fas fa-check-circle text-brand-red mr-2"></i> Action Points: Your Quality Checklist
+              </h3>
+              <p class="mb-4 text-sm">Before deploying a prompt to production, check these points:</p>
+              
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                      <h4 class="font-bold text-[var(--text-main)] text-sm mb-2">Use positive instructions</h4>
+                      <p class="text-xs text-[var(--text-muted)]">Tell the model "what to do" instead of giving it a long list of restrictions about "what not to do". It avoids confusion.</p>
+                  </div>
+                  <div>
+                      <h4 class="font-bold text-[var(--text-main)] text-sm mb-2">Structure with examples</h4>
+                      <p class="text-xs text-[var(--text-muted)]">Always include 3-5 high-quality examples (few-shot). It's the most powerful teaching tool for the model.</p>
+                  </div>
+                  <div>
+                      <h4 class="font-bold text-[var(--text-main)] text-sm mb-2">Specify the format</h4>
+                      <p class="text-xs text-[var(--text-muted)]">If you need data, explicitly ask for JSON or XML and provide a schema or empty template.</p>
+                  </div>
+                  <div>
+                      <h4 class="font-bold text-[var(--text-main)] text-sm mb-2">Document and iterate</h4>
+                      <p class="text-xs text-[var(--text-muted)]">Keep a log (like a spreadsheet) of prompt versions, the temperature used and output quality.</p>
+                  </div>
+              </div>
+            </div>
+
+            <h2 class="text-2xl font-bold text-[var(--text-main)] mt-8 mb-4">Conclusion</h2>
+            <p>
+              Prompt engineering is moving from a dark art to a systematic engineering discipline. Whether you use <em>Tree of Thoughts</em> to explore multiple solution paths or <em>Step-back prompting</em> to abstract problems, the key is guiding the model with clarity, context and structured constraints.
+            </p>
+
+          </div>
+
+          <section class="mt-8 p-6 lg:p-10 rounded-2xl border text-center relative overflow-hidden transition-colors duration-500 bg-[var(--surface-card)] border-[var(--glass-border)]">
+    
+            <div class="absolute top-0 right-0 w-32 h-32 bg-brand-red/10 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <h2 class="text-2xl font-bold mb-6 relative z-10 text-[var(--text-main)]">
+              Download the Full Guide (PDF)
+            </h2>
+            
+            <div class="w-full mb-8 relative z-10 hidden md:block">
+               <div class="rounded-t-xl py-2 px-4 flex items-center gap-2 border-b-0 bg-[var(--input-bg)] border-[var(--input-border)]">
+                  <i class="fas fa-eye text-brand-red text-xs"></i>
+                  <span class="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">Preview: Spanish PDF</span>
+               </div>
+               
+               <iframe 
+                  src="/downloads/google-prompt-engineering-es.pdf" 
+                  class="w-full h-[600px] rounded-b-xl border border-[var(--input-border)] bg-[var(--bg-body)]"
+                  title="Google Prompt Engineering PDF viewer">
+               </iframe>
+            </div>
+          
+            <p class="mb-8 max-w-lg mx-auto relative z-10 text-[var(--text-muted)]">
+              Access the original document (also available in our Spanish translation) to dig into the Python code examples and comparison tables.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-4 relative z-10">
+              
+              <a href="/downloads/google-prompt-engineering-es.pdf" target="_blank" class="btn-cta btn-cta--primary w-full sm:w-auto justify-center group !text-white">
+                <i class="fas fa-file-pdf text-lg"></i>
+                <div class="text-left">
+                  <span class="block text-xs font-normal opacity-80">Spanish version</span>
+                  <span class="block font-bold">Download PDF</span>
+                </div>
+                <i class="fas fa-download ml-2 group-hover:translate-y-1 transition-transform"></i>
+              </a>
+          
+              <a href="/downloads/google-prompt-engineering-en.pdf" target="_blank" class="btn-cta btn-cta--secondary w-full sm:w-auto justify-center group border-[var(--glass-border)] hover:bg-[var(--input-bg)] text-[var(--text-main)]">
+                <i class="fas fa-file-alt text-lg"></i>
+                <div class="text-left">
+                  <span class="block text-xs font-normal opacity-80">English Version</span>
+                  <span class="block font-bold">Original PDF</span>
+                </div>
+                <i class="fas fa-external-link-alt ml-2 text-xs"></i>
+              </a>
+            </div>
+          
+          </section>
+
+        </article>
+
+        <aside class="lg:col-span-4 lg:self-start lg:sticky lg:top-32 h-fit">
+          
+          <div>
+            <div class="crystal-glass rounded-2xl p-8 border border-white/10 shadow-[0_0_30px_rgba(0,0,0,0.25)]">
+              <p class="text-xs font-bold tracking-widest uppercase text-[var(--text-muted)] mb-3">
+                Key Takeaways
+              </p>
+
+              <h3 class="text-xl font-bold text-[var(--text-main)] mb-3">
+                Technical Summary
+              </h3>
+
+              <p class="text-sm text-[var(--text-muted)] mb-4">
+                Key concepts to master the Gemini API and other LLMs:
+              </p>
+
+              <ul class="space-y-3 mb-7 mt-4 text-sm text-[var(--text-muted)]">
+                <li class="flex items-start gap-3">
+                  <i class="fas fa-thermometer-half text-brand-red mt-1"></i>
+                  <span><strong>Temperature:</strong> Use 0 for logic/code; 0.7+ for creativity.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fas fa-layer-group text-brand-red mt-1"></i>
+                  <span><strong>Few-Shot:</strong> Giving examples dramatically improves format adherence.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fas fa-brain text-brand-red mt-1"></i>
+                  <span><strong>CoT:</strong> "Let's think step by step" reduces logic errors.</span>
+                </li>
+                 <li class="flex items-start gap-3">
+                  <i class="fas fa-code text-brand-red mt-1"></i>
+                  <span><strong>JSON:</strong> Use schemas to integrate outputs into applications.</span>
+                </li>
+              </ul>
+
+              <a href="/en/contact" 
+                 class="block w-full text-center py-3 rounded-full bg-brand-red text-white font-bold text-sm hover:shadow-[0_0_20px_rgba(190,24,37,0.35)] transition-all">
+                Ask about AI Automation
+              </a>
+
+              <p class="text-center text-xs text-[var(--text-muted)] mt-4">
+                KA&SO Implementation
+              </p>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

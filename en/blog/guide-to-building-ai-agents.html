@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" class="scroll-smooth">
+<head>
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5KP8F83T');</script>
+<meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>A Practical Guide to Building AI Agents (OpenAI) | KA&SO</title>
+  <meta name="description" content="Learn to design and scale real AI agents. A strategic guide based on OpenAI's framework: orchestration, tools and design patterns." />
+  <link rel="canonical" href="https://kayso.com.ar/en/blog/guide-to-building-ai-agents" />
+    <link rel="alternate" hreflang="es" href="https://kayso.com.ar/blog/guia-construccion-agentes-ia" />
+    <link rel="alternate" hreflang="en" href="https://kayso.com.ar/en/blog/guide-to-building-ai-agents" />
+    <link rel="alternate" hreflang="x-default" href="https://kayso.com.ar/blog/guia-construccion-agentes-ia" />
+<link rel="icon" href="/favicon.ico" sizes="any">
+
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48x48.png">
+
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#BE1825">
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <link rel="stylesheet" href="/styles.css" />
+
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem("theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+
+<body class="font-sans antialiased  selection:bg-brand-red selection:text-white bg-[var(--bg-body)] text-[var(--text-main)]">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5KP8F83T"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div id="site-header"></div>
+
+  <main class="w-full relative">
+
+    <section class="section-block relative pt-32 pb-20">
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[650px] bg-brand-red/5 rounded-full blur-[160px] pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 relative z-10">
+
+        <article class="lg:col-span-8">
+
+          <nav aria-label="Breadcrumb" class="text-sm text-[var(--text-muted)]">
+            <ol class="flex items-center gap-2">
+              <li><a href="/en/" class="hover:text-brand-red transition-colors">Home</a></li>
+              <li><span class="text-white/20">/</span></li>
+              <li><a href="/en/blog/" class="hover:text-brand-red transition-colors">Blog</a></li>
+              <li><span class="text-white/20">/</span></li>
+              <li class="text-[var(--text-main)] font-semibold" aria-current="page">Engineering & AI</li>
+            </ol>
+          </nav>
+
+          <header class="mb-8 border-b border-white/10 pb-8">
+            <div class="flex flex-wrap items-center gap-4 text-xs font-bold tracking-widest uppercase text-[var(--text-muted)] mb-4">
+              <span class="text-brand-red">Guides & Resources</span>
+              <span>•</span>
+              <time datetime="2026-01-13">Jan 13, 2026</time>
+              <span>•</span>
+              <span>By the KA&SO Team</span>
+              <span>•</span>
+              <span>10 min read</span>
+            </div>
+
+            <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mb-5 text-[var(--text-main)]">
+              From Chatbots to Agents: A Practical Guide to Building Autonomous AI Systems
+            </h1>
+
+            <p class="text-lg text-[var(--text-muted)]">
+              LLMs aren't just for chatting anymore; now they can act. Based on OpenAI's technical guide, we explain how to design, orchestrate and secure agents that run complex workflows end to end.
+            </p>
+          </header>
+
+          <figure class="my-8">
+            <img
+              src="/IMG/openai-agents-cover.webp"
+              alt="AI agent architecture diagram"
+              class="w-full rounded-2xl border border-white/10"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption class="text-xs text-[var(--text-muted)] mt-3">
+              Agents combine reasoning, tools and autonomy to solve real problems.
+            </figcaption>
+          </figure>
+
+          <div class="post-prose text-[var(--text-muted)]">
+
+            <p>
+              We're entering a new era of automation. While conventional software requires users to click through step by step, and traditional chatbots can only answer questions, <strong>AI agents</strong> can run entire workflows on the user's behalf.
+            </p>
+            <p>
+              At <strong>KA&SO</strong>, we analyzed OpenAI's "A Practical Guide to Building Agents" to distill the design patterns that separate a fun demo from a production-ready system. If your goal is to reduce human intervention in complex processes, you need to understand the difference between "chatting" and "acting".
+            </p>
+
+            <h2 class="text-2xl font-bold text-[var(--text-main)]">The 3 Pillars of Agent Design</h2>
+            <p>
+              According to OpenAI, an agent isn't magic; it's a system made of three core elements that must work together:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8">
+                <div class="p-5 rounded-xl border border-[var(--text-muted)]/20 hover:border-brand-red/50 transition-colors">
+                    <h3 class="text-lg font-bold text-[var(--text-main)] mb-2">1. The Model (Brain)</h3>
+                    <p class="text-sm">The LLM that makes decisions. You don't always need the most powerful model; sometimes speed (latency) is the priority for simple tasks.</p>
+                </div>
+                <div class="p-5 rounded-xl border border-[var(--text-muted)]/20 hover:border-brand-red/50 transition-colors">
+                    <h3 class="text-lg font-bold text-[var(--text-main)] mb-2">2. Tools (Hands)</h3>
+                    <p class="text-sm">Functions or APIs that let the agent interact with the outside world: search the web, query a CRM or send emails.</p>
+                </div>
+                <div class="p-5 rounded-xl border border-[var(--text-muted)]/20 hover:border-brand-red/50 transition-colors">
+                    <h3 class="text-lg font-bold text-[var(--text-main)] mb-2">3. Instructions (Rules)</h3>
+                    <p class="text-sm">The explicit guidelines and policies that define how the agent behaves and which limits it must never cross.</p>
+                </div>
+            </div>
+
+            <h2 class="text-2xl font-bold text-[var(--text-main)]">When should you build an agent?</h2>
+            <p>
+              Not every problem needs an agent. Traditional automation (based on fixed rules) is great for deterministic processes. Agents, however, shine where rules fall short.
+            </p>
+            <p>
+              Think about fraud analysis: a traditional system works like a checklist. An AI agent, instead, acts like a <strong>seasoned investigator</strong>. It can weigh context, spot subtle patterns and handle ambiguous situations that aren't explicitly coded. If your workflow requires judgment and adaptation, you need an agent.
+            </p>
+
+            <h2 class="text-2xl font-bold text-[var(--text-main)]">Orchestration Patterns: From Simple to Complex</h2>
+            <p>
+              The most common mistake is trying to build a complex multi-agent system from day one. The recommendation is clear: <strong>Maximize a single agent's capabilities first.</strong>
+            </p>
+            
+            <h3 class="text-xl font-bold text-[var(--text-main)]">1. Single-Agent Systems</h3>
+            <p>
+              A single model equipped with tools. It runs in a loop: it thinks, calls a tool, observes the result and repeats until it reaches the goal. It's easier to maintain and evaluate.
+            </p>
+
+            <h3 class="text-xl font-bold text-[var(--text-main)]">2. Multi-Agent Systems</h3>
+            <p>
+              When the logic becomes unmanageable or there are too many conflicting tools, it's time to split. OpenAI highlights two main patterns:
+            </p>
+
+            <ul class="list-disc pl-5 space-y-2 mb-8">
+                <li><strong>Manager pattern (centralized):</strong> A "boss" agent orchestrates specialized agents. The user only talks to the boss, who delegates tasks (like translating or researching) and synthesizes the final answer. Ideal for keeping control of the flow.</li>
+                <li><strong>Decentralized pattern (hand-offs):</strong> Agents act as peers. A "Triage" agent can fully hand the conversation over to a "Tech Support" or "Sales" agent. Ideal when a specialist needs to take full control of the interaction.</li>
+            </ul>
+
+            <div class="my-12 p-8 rounded-2xl crystal-glass border border-white/5">
+              <h3 class="text-xl font-bold text-[var(--text-main)] mb-4">
+                <i class="fas fa-shield-alt text-brand-red mr-2"></i> Guardrails: Safety Isn't Optional
+              </h3>
+              <p class="mb-4 text-sm">An agent without limits is a business risk. You should implement layered "guardrails":</p>
+              <ul class="space-y-3 text-sm">
+                <li class="flex items-start gap-3">
+                  <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                  <span><strong>Input filters:</strong> Detect "jailbreak" attempts or prompt injections before they reach the model.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                  <span><strong>Tool validation:</strong> Classify tools by risk (read vs. write). Irreversible actions (like refunds) should require human approval.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                  <span><strong>Output protection:</strong> Make sure the agent doesn't expose personal information (PII) or hallucinate off-brand answers.</span>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+
+          <div class="mt-12 mb-16">
+            <h3 class="text-2xl font-bold text-[var(--text-main)] mb-6">Frequently Asked Questions about Agent Design</h3>
+            <p class="text-sm text-[var(--text-muted)] mb-6">Straight answers based on real-world implementations documented in the guide.</p>
+            
+            <div class="space-y-4">
+              
+              <div class="crystal-glass rounded-xl p-4 border border-white/5">
+                <details class="group">
+                  <summary class="flex justify-between items-center font-medium cursor-pointer list-none text-[var(--text-main)]">
+                    <span>When should I split my agent into multiple agents?</span>
+                    <span class="transition group-open:rotate-180"><i class="fas fa-chevron-down text-brand-red"></i></span>
+                  </summary>
+                  <div class="text-[var(--text-muted)] mt-3 text-sm leading-relaxed group-open:animate-fadeIn">
+                    When the instructions get too complex (lots of "if-then" conditionals) or when the agent gets confused choosing among too many similar tools. Specialization improves accuracy.<br>
+                    <span class="text-brand-red text-xs font-bold mt-2 block"><i class="far fa-file-pdf mr-1"></i> See page 16 of the guide.</span>
+                  </div>
+                </details>
+              </div>
+
+              <div class="crystal-glass rounded-xl p-4 border border-white/5">
+                <details class="group">
+                  <summary class="flex justify-between items-center font-medium cursor-pointer list-none text-[var(--text-main)]">
+                    <span>What is "human-in-the-loop" and when should I use it?</span>
+                    <span class="transition group-open:rotate-180"><i class="fas fa-chevron-down text-brand-red"></i></span>
+                  </summary>
+                  <div class="text-[var(--text-muted)] mt-3 text-sm leading-relaxed group-open:animate-fadeIn">
+                    It's a critical safety mechanism. If the agent fails repeatedly or tries to perform a high-risk action (like deleting data or approving large payments), it should hand control over to a human.<br>
+                    <span class="text-brand-red text-xs font-bold mt-2 block"><i class="far fa-file-pdf mr-1"></i> See page 31 of the guide.</span>
+                  </div>
+                </details>
+              </div>
+
+              <div class="crystal-glass rounded-xl p-4 border border-white/5">
+                <details class="group">
+                  <summary class="flex justify-between items-center font-medium cursor-pointer list-none text-[var(--text-main)]">
+                    <span>How do I improve my agent's instructions?</span>
+                    <span class="transition group-open:rotate-180"><i class="fas fa-chevron-down text-brand-red"></i></span>
+                  </summary>
+                  <div class="text-[var(--text-muted)] mt-3 text-sm leading-relaxed group-open:animate-fadeIn">
+                    Use existing documents (SOPs) as a starting point. Be explicit about every step ("ask for the order number") and clearly define edge cases ("what to do if information is missing"). You can use advanced models to draft these instructions automatically.<br>
+                    <span class="text-brand-red text-xs font-bold mt-2 block"><i class="far fa-file-pdf mr-1"></i> See page 11 of the guide.</span>
+                  </div>
+                </details>
+              </div>
+
+            </div>
+          </div>
+
+          <section class="mt-8 p-6 lg:p-10 rounded-2xl border text-center relative overflow-hidden transition-colors duration-500 bg-[var(--surface-card)] border-[var(--glass-border)]">
+    
+    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-red/10 rounded-full blur-3xl pointer-events-none"></div>
+    
+    <h2 class="text-2xl font-bold mb-6 relative z-10 text-[var(--text-main)]">
+      Download the Original Technical Guide
+    </h2>
+    
+    <div class="w-full mb-8 relative z-10 hidden md:block">
+       <div class="rounded-t-xl py-2 px-4 flex items-center gap-2 border-b-0 bg-[var(--input-bg)] border-[var(--input-border)]">
+          <i class="fas fa-code text-brand-red text-xs"></i>
+          <span class="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">Fuente: OpenAI Technical Guide</span>
+       </div>
+       
+       <iframe 
+          src="/downloads/openai-practical-guide-to-building-agents.pdf" 
+          class="w-full h-[600px] rounded-b-xl border border-[var(--input-border)] bg-[var(--bg-body)]"
+          title="OpenAI Agents PDF viewer">
+       </iframe>
+    </div>
+  
+    <p class="mb-8 max-w-lg mx-auto relative z-10 text-[var(--text-muted)]">
+      Access the full document with Python code examples, architecture diagrams and detailed best practices.
+    </p>
+    
+    <div class="flex flex-col sm:flex-row justify-center gap-4 relative z-10">
+      
+      <a href="/downloads/openai-practical-guide-to-building-agents.pdf" target="_blank" class="btn-cta btn-cta--primary w-full sm:w-auto justify-center group !text-white">
+        <i class="fas fa-file-pdf text-lg"></i>
+        <div class="text-left">
+          <span class="block text-xs font-normal opacity-80">Full Guide</span>
+          <span class="block font-bold">Download PDF</span>
+        </div>
+        <i class="fas fa-download ml-2 group-hover:translate-y-1 transition-transform"></i>
+      </a>
+    </div>
+
+</section>
+
+        </article>
+
+        <aside class="lg:col-span-4 lg:self-start lg:sticky lg:top-32 h-fit">
+          
+          <div>
+            <div class="crystal-glass rounded-2xl p-8 border border-white/10 shadow-[0_0_30px_rgba(0,0,0,0.25)]">
+              <p class="text-xs font-bold tracking-widest uppercase text-[var(--text-muted)] mb-3">
+                Key Takeaways
+              </p>
+
+              <h3 class="text-xl font-bold text-[var(--text-main)] mb-3">
+                Key Points
+              </h3>
+
+              <p class="text-sm text-[var(--text-muted)] mb-4">
+                Building reliable agents requires starting from solid foundations and scaling complexity step by step.
+              </p>
+
+              <ul class="space-y-3 mb-7 mt-4 text-sm text-[var(--text-muted)]">
+                <li class="flex items-start gap-3">
+                  <i class="fas fa-bolt text-brand-red mt-1"></i>
+                  <span><strong>Definition:</strong> An agent uses an LLM to reason and tools to take actions independently.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fas fa-bolt text-brand-red mt-1"></i>
+                  <span><strong>Strategy:</strong> Start with a single agent. Only move to multi-agent if the logical complexity requires it.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fas fa-bolt text-brand-red mt-1"></i>
+                  <span><strong>Security:</strong> Guardrails should be proactive (before executing) and reactive (validating outputs).</span>
+                </li>
+                 <li class="flex items-start gap-3">
+                  <i class="fas fa-bolt text-brand-red mt-1"></i>
+                  <span><strong>Iteration:</strong> Use the most powerful model to prototype, then optimize costs with smaller models.</span>
+                </li>
+              </ul>
+
+              <a href="/en/contact" 
+                 class="block w-full text-center py-3 rounded-full bg-brand-red text-white font-bold text-sm hover:shadow-[0_0_20px_rgba(190,24,37,0.35)] transition-all">
+                Ask about Development
+              </a>
+
+              <p class="text-center text-xs text-[var(--text-muted)] mt-4">
+                KA&SO technology consulting
+              </p>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
