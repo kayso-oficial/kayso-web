@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Herramientas internas (cotizador con firma): solo en la compu, nunca al repo ni a la web
+interno/
