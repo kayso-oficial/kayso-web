@@ -7,8 +7,8 @@
 /* === 1. CONFIGURACIÓN DE TU MARCA (Colores y Fuentes) === */
 @theme {
   /* Tus colores personalizados */
-  /* CAMBIO APLICADO: Usamos #DC2626 (Red-600) para arreglar contraste y dar más vida */
-  --color-brand-red: #DC2626;
+  /* Rojo KA&SO sobrio (el mismo de las cotizaciones y /servicios/) */
+  --color-brand-red: #BE1A26;
   
   --color-brand-dark: #050505;
   --color-brand-gray: #1A1A1A;
@@ -53,7 +53,8 @@
 }
 
 [data-theme="light"] {
-  --bg-body: #F5F5F7;
+  /* Mismo fondo que el cotizador de KA&SO */
+  --bg-body: #F6F6F8;
   --text-main: #111827;
   --text-muted: #4b5563;
   --glass-bg: rgba(255, 255, 255, 0.6);
@@ -61,7 +62,7 @@
   --glass-highlight: rgba(255, 255, 255, 0.8);
   --glass-shadow: rgba(0, 0, 0, 0.05);
   --glass-blur: 20px;
-  --section-bg: #F5F5F7;
+  --section-bg: #F6F6F8;
   --input-bg: rgba(0, 0, 0, 0.03);
   --input-border: rgba(0, 0, 0, 0.1);
   /* Variable para el fondo de la card Neon en modo claro */
@@ -251,11 +252,11 @@ body {
 /* Sobreescribe lo anterior SOLO si el elemento tiene la clase .hover-card */
 .hover-card:hover {
   /* Borde rojizo sutil */
-  border-color: rgba(220, 38, 38, 0.4); 
+  border-color: rgba(190, 26, 38, 0.4); 
 
   /* Sombra atmosférica ROJA */
   box-shadow: 
-    0 15px 40px -10px rgba(220, 38, 38, 0.15), /* Glow rojo */
+    0 15px 40px -10px rgba(190, 26, 38, 0.15), /* Glow rojo */
     inset 0 0 20px rgba(255, 255, 255, 0.05);  /* Brillo interno mantiene legibilidad */
     
   transform: translateY(-2px);
@@ -818,7 +819,7 @@ html[data-theme="light"] .nav-cta.is-active {
 }
 html[data-theme="light"] .nav-cta:hover {
   background-color: var(--color-brand-red);
-  box-shadow: 0 0 15px rgba(220, 38, 38, 0.35);
+  box-shadow: 0 0 15px rgba(190, 26, 38, 0.35);
 }
 
 /* =========================
@@ -835,7 +836,7 @@ html[data-theme="light"] .nav-cta:hover {
 .cv-drop:hover,
 .cv-drop.is-dragging {
   border-color: var(--color-brand-red);
-  background-color: rgba(220, 38, 38, 0.05);
+  background-color: rgba(190, 26, 38, 0.05);
 }
 .cv-drop.has-file { border-style: solid; border-color: var(--color-brand-red); }
 
@@ -851,6 +852,15 @@ html[data-theme="light"] .nav-cta:hover {
   align-items: center;
 }
 .lang-menu--mobile { display: inline-flex; }
+.lang-menu__btn.lang-menu__btn {
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  padding: 0.15rem 0.25rem;
+  line-height: 1;
+}
+.lang-menu__btn .lang-menu__globe { width: 17px; height: 17px; }
+.lang-menu__btn .lang-menu__code { font-size: 0.625rem; letter-spacing: 0.02em; }
 @media (min-width: 768px) {
   .lang-menu--mobile { display: none; }
 }
@@ -931,3 +941,43 @@ html[data-theme="light"] .nav-cta:hover {
   from { opacity: 0; transform: translateY(-4px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+
+/* ===========================
+   HEADER: logo con isotipo, botón día/noche y espacios en celular
+   =========================== */
+.brand-logo { display: inline-flex; align-items: center; gap: 0.45rem; flex-shrink: 0; }
+.brand-logo__iso { height: 26px; width: auto; }
+.brand-logo__word { height: 14px; width: auto; }
+@media (min-width: 768px) {
+  .brand-logo { gap: 0.55rem; }
+  .brand-logo__iso { height: 30px; }
+  .brand-logo__word { height: 16px; }
+}
+
+/* Día/noche: se ve un solo ícono (luna de día, sol de noche) */
+.theme-toggle-icon--sun { display: none; }
+[data-theme="dark"] .theme-toggle-icon--moon { display: none; }
+[data-theme="dark"] .theme-toggle-icon--sun { display: inline-block; }
+
+@media (max-width: 767px) {
+  .nav-right { gap: 0.6rem; }
+  .theme-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  .nav-right .nav-cta { padding-left: 0.85rem; padding-right: 0.85rem; }
+  #mobile-menu-btn { font-size: 1.35rem; line-height: 1; }
+}
+
+/* De día, el fondo queda limpio como en el cotizador: sin manchas rojas difuminadas */
+[data-theme="light"] [class*="blur-["][class*="bg-brand-red/"] { display: none; }

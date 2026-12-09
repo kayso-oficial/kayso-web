@@ -6,15 +6,20 @@ import { initLangSwitch } from "./lang-switch";
 // ============================
 // 1) TEMA (oscuro / claro)
 // ============================
-function setTheme(theme) {
+// Por defecto la web se ve de día. El modo noche queda guardado solo si la persona lo elige.
+const TEMA_KEY = "kaso-tema";
+function setTheme(theme, guardar = false) {
   const root = document.documentElement;
-  if (theme !== "light" && theme !== "dark") theme = "dark";
+  if (theme !== "light" && theme !== "dark") theme = "light";
   root.setAttribute("data-theme", theme);
-  localStorage.setItem("theme", theme);
+  if (guardar) {
+    try { localStorage.setItem(TEMA_KEY, theme); } catch (e) {}
+  }
 }
 
 // Tema inicial
-const savedTheme = localStorage.getItem("theme") || "dark";
+let savedTheme = "light";
+try { savedTheme = localStorage.getItem(TEMA_KEY) || "light"; } catch (e) {}
 setTheme(savedTheme);
 
 // ============================
@@ -32,9 +37,9 @@ function initHeaderInteractions() {
 
     btn.addEventListener("click", () => {
       const root = document.documentElement;
-      const current = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+      const current = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
       const next = current === "light" ? "dark" : "light";
-      setTheme(next);
+      setTheme(next, true);
     });
   });
 

@@ -391,6 +391,9 @@ h3{font-weight:500;font-size:20px;letter-spacing:-.01em;line-height:1.3}
 .sum .tot{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:6px}
 .sum .tot div{display:flex;justify-content:space-between;gap:12px;align-items:baseline;color:var(--ink2)}
 .sum .tot b{font:300 30px Geist,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.sum .lock{border-top:1px solid var(--line);padding-top:16px;font-size:14.5px;line-height:1.5;color:var(--ink2)}
+.sum .lock b{display:block;font:300 22px/1.2 Geist,sans-serif;letter-spacing:-.015em;color:var(--ink);margin-bottom:6px}
+.plan .pr.pl{font-size:16px}
 .sum .fine{font-size:13px;color:var(--mute);margin:12px 0 6px}
 .sum .btn{width:100%;margin-top:10px}
 .msg{font-size:14px;margin-top:12px;min-height:20px;color:var(--ink2)}
@@ -834,6 +837,7 @@ const ST = Object.assign({}, load());
 const persist = () => { try { localStorage.setItem('kaso_srv', JSON.stringify(ST)); } catch(e){} };
 ORDER.forEach(k => { ST[k] = Object.assign(JSON.parse(JSON.stringify(S[k].def)), ST[k] || {}); });
 let local = false;
+let OPEN = false; try { OPEN = localStorage.getItem('kaso_precios') === '1'; } catch(e){}
 
 /* ---------- vistas ---------- */
 function nav(cur){
@@ -872,7 +876,7 @@ function optHTML(st, s, o){
   const on = s.type === 'radio' ? st[s.k] === v : (st[s.k] || []).includes(v);
   const icn = icon ? (LG[icon] ? lg(icon, 22) : ic(icon)) : '';
   return `<label class="op"><input type="${type}" name="${s.k}" value="${v}"${on ? ' checked' : ''}><span class="bx"></span>
-    <span><span class="lb">${esc(l)}</span>${d ? `<span class="ds">${esc(d)}</span>` : ''}${p !== undefined && p !== 0 ? `<span class="pp num">${price(p, m)}</span>` : ''}</span>${icn ? `<span class="oi">${icn}</span>` : ''}</label>`;
+    <span><span class="lb">${esc(l)}</span>${d ? `<span class="ds">${esc(d)}</span>` : ''}${OPEN && p !== undefined && p !== 0 ? `<span class="pp num">${price(p, m)}</span>` : ''}</span>${icn ? `<span class="oi">${icn}</span>` : ''}</label>`;
 }
 function stepsHTML(k){
   const st = ST[k];
@@ -886,8 +890,8 @@ function page(k){
     const pr = p.p == null ? 'A cotizar' : money(p.p + (s.toggle && local ? P.grabacion : 0));
     return `<article class="plan rv${p.hot ? ' hot' : ''}"><div class="tag">${esc(p.hot || '')}</div>
       <h3>${esc(p.n)}</h3><div class="sub">${esc(p.sub)}</div>
-      <div class="pr num">${p.p != null && p.from ? '<small>desde </small>' : ''}${pr}${p.p != null ? ` <small>${p.m ? '/ mes' : 'pago único'}</small>` : ''}</div>
-      ${s.toggle ? `<div class="alt">${local ? 'Con grabación en tu local' : `Con grabación en tu local: ${money(p.p + P.grabacion)}`}</div>` : ''}
+      ${OPEN || p.p == null ? `<div class="pr num">${p.p != null && p.from ? '<small>desde </small>' : ''}${pr}${p.p != null ? ` <small>${p.m ? '/ mes' : 'pago único'}</small>` : ''}</div>` : `<div class="pr pl"><a class="lnk" href="#armar" data-jump="armar">Ver el precio</a></div>`}
+      ${s.toggle ? `<div class="alt">${local ? 'Con grabación en tu local' : OPEN ? `Con grabación en tu local: ${money(p.p + P.grabacion)}` : 'También con grabación en tu local'}</div>` : ''}
       <ul>${p.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
       <button class="btn${p.hot ? ' main' : ''}" type="button" data-pick="${p.id}">Elegir</button></article>`;
   }).join('');
@@ -905,13 +909,13 @@ function page(k){
   <section class="band" id="planes"><div class="in">
     <h2 class="rv">Planes armados.</h2>
     ${s.toggle ? `<div class="seg" role="radiogroup" aria-label="¿Quién graba?"><label><input type="radio" name="vista" value="yo"${local ? '' : ' checked'}><span>Lo grabo yo</span></label><label><input type="radio" name="vista" value="local"${local ? ' checked' : ''}><span>Vienen a grabar a mi local</span></label></div>
-      <p class="segh">${local ? `Vamos a tu local una vez por mes, hasta 3 h, con camarógrafo, luces y micrófonos. Suma ${money(P.grabacion)} por mes.` : 'Te mandamos los guiones y una guía en PDF para grabar con el celular.'}</p>` : ''}
+      <p class="segh">${local ? `Vamos a tu local una vez por mes, hasta 3 h, con camarógrafo, luces y micrófonos. ${OPEN ? `Suma ${money(P.grabacion)} por mes.` : 'Se suma al precio del plan.'}` : 'Te mandamos los guiones y una guía en PDF para grabar con el celular.'}</p>` : ''}
     <div class="plans">${plans}</div>
     <p class="note">${esc(s.pnote)}</p>
   </div></section>
   <section class="band soft" id="armar"><div class="in">
     <h2 class="rv">Armá el tuyo<span>, con el precio al instante.</span></h2>
-    <p class="lead">Elegí lo que necesitás. Nos llega tu pedido y te escribimos para confirmarlo.</p>
+    <p class="lead">Elegí lo que necesitás y dejá tus datos: ves el precio al instante y te escribimos para confirmarlo.</p>
     <form class="build" id="form" novalidate>
       <div><div id="steps">${stepsHTML(k)}</div>
         <fieldset class="step"><legend>Tus datos</legend><div class="fg">
@@ -945,7 +949,7 @@ function reveal(){
 }
 
 /* ---------- resumen ---------- */
-function calc(k){
+function calc(k, show = OPEN){
   const st = ST[k], lines = []; let mes = 0, uni = 0, cot = false;
   S[k].steps.filter(s => !s.when || s.when(st)).forEach(s => {
     if (s.type === 'qty'){ const c = st.cant || {}; const t = s.o.filter(([v]) => +c[v]).map(([v, l]) => `${c[v]} ${l.toLowerCase()}`).join(', '); if (t) lines.push(['Contenido', t]); return; }
@@ -956,7 +960,7 @@ function calc(k){
       if (p === undefined){ lines.push([s.sl || s.t, l]); return; }
       if (p == null){ cot = true; lines.push([l, 'A cotizar']); return; }
       if (p === 0){ if (s.k !== 'grab') lines.push([l, 'Incluido']); return; }
-      m ? mes += p : uni += p; lines.push([l, price(p, m)]);
+      m ? mes += p : uni += p; lines.push([l, show ? price(p, m) : '']);
     });
   });
   return {lines, mes, uni, cot};
@@ -967,14 +971,16 @@ function renderSum(k){
   if (c.mes) tot.push(`<div><span>Por mes</span><b class="num">${money(c.mes)}</b></div>`);
   if (c.uni) tot.push(`<div><span>Pago único</span><b class="num">${money(c.uni)}</b></div>`);
   box.innerHTML = (c.lines.length ? `<dl>${c.lines.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>` : '<p class="empty">Elegí opciones para ver el precio.</p>')
-    + (tot.length || c.cot ? `<div class="tot">${tot.join('')}${c.cot ? `<div><span>${tot.length ? 'Más lo que cotizamos' : 'Precio'}</span><span>A cotizar</span></div>` : ''}</div>` : '')
-    + `<p class="fine">Es un estimado: te confirmamos el precio cuando hablemos.${k === 'publicidad' ? ' La inversión en anuncios va aparte.' : ''}</p>`;
+    + (!OPEN ? (c.mes || c.uni ? `<div class="lock"><b>Tu precio está listo.</b>Completá tus datos y lo ves acá al instante. Te escribimos para confirmarlo.</div>` : '')
+      : tot.length || c.cot ? `<div class="tot">${tot.join('')}${c.cot ? `<div><span>${tot.length ? 'Más lo que cotizamos' : 'Precio'}</span><span>A cotizar</span></div>` : ''}</div>` : '')
+    + (OPEN ? `<p class="fine">Es un estimado: te confirmamos el precio cuando hablemos.${k === 'publicidad' ? ' La inversión en anuncios va aparte.' : ''}</p>` : '');
+  const sb = document.querySelector('#form [type=submit]'); if (sb) sb.textContent = OPEN ? 'Pedir mi cotización' : 'Ver mi precio';
   $('#wa').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text(k))}`;
 }
-function text(k){
-  const c = calc(k), v = id => ($('#' + id) || {}).value || '';
-  return [`Hola KA&SO, quiero cotizar ${S[k].name.toLowerCase()}.`, ...c.lines.map(([a, b]) => `• ${a}: ${b}`),
-    c.mes ? `Por mes: ${money(c.mes)}` : '', c.uni ? `Pago único: ${money(c.uni)}` : '',
+function text(k, show = OPEN){
+  const c = calc(k, show), v = id => ($('#' + id) || {}).value || '';
+  return [`Hola KA&SO, quiero cotizar ${S[k].name.toLowerCase()}.`, ...c.lines.map(([a, b]) => `• ${a}${b ? ': ' + b : ''}`),
+    show && c.mes ? `Por mes: ${money(c.mes)}` : '', show && c.uni ? `Pago único: ${money(c.uni)}` : '',
     v('nombre') ? `Soy ${v('nombre')}${v('empresa') ? ', de ' + v('empresa') : ''}.` : '', v('link') ? `Mis redes o web: ${v('link')}` : '', v('coment')].filter(Boolean).join('\n');
 }
 
@@ -1033,12 +1039,24 @@ $('#app').addEventListener('submit', async e => {
   if ($('#hp').value) return;
   if (!v('nombre') || !v('email') || !v('whatsapp')){ msg.textContent = 'Completá nombre, email y WhatsApp para que te podamos responder.'; return; }
   msg.textContent = 'Enviando…';
+  const sbtn = e.target.querySelector('[type=submit]'); if (sbtn) sbtn.disabled = true;
   try {
     const r = await fetch(FORM_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'},
-      body: JSON.stringify({_subject:`Cotización web · ${S[cur].name} · ${v('nombre')}`, nombre:v('nombre'), empresa:v('empresa'), email:v('email'), whatsapp:v('whatsapp'), link:v('link'), pedido:text(cur)})});
+      body: JSON.stringify((() => { const c = calc(cur, true); return {_subject:`Cotización web · ${S[cur].name} · ${v('nombre')}`, _template:'table',
+        servicio:S[cur].name, nombre:v('nombre'), empresa:v('empresa'), email:v('email'), whatsapp:v('whatsapp'), link:v('link'), comentario:v('coment'),
+        por_mes:c.mes ? money(c.mes) : '-', pago_unico:c.uni ? money(c.uni) : '-', a_cotizar:c.cot ? 'Sí, hay ítems a cotizar' : 'No', pedido:text(cur, true)}; })())});
     if (!r.ok) throw 0;
-    msg.textContent = '¡Listo! Recibimos tu pedido y te escribimos en menos de 24 h hábiles.';
-  } catch(err){ msg.textContent = 'No se pudo enviar desde acá. Mandalo con el botón de WhatsApp, o escribinos a info@kayso.com.ar.'; }
+    if (!OPEN){
+      OPEN = true; try { localStorage.setItem('kaso_precios', '1'); } catch(e){}
+      const keep = {}; ['nombre','empresa','email','whatsapp','link','coment'].forEach(id => keep[id] = $('#' + id).value);
+      $('#app').innerHTML = page(cur); document.querySelectorAll('.rv').forEach(e => e.classList.add('on'));
+      Object.entries(keep).forEach(([id, val]) => { $('#' + id).value = val; });
+      renderSum(cur); startScenes();
+      $('#sum').scrollIntoView({behavior:'smooth', block:'center'});
+    }
+    $('#msg').textContent = 'Listo. Este es tu precio estimado y ya nos llegó tu pedido: te escribimos en menos de 24 h hábiles.';
+  } catch(err){ $('#msg').textContent = 'No se pudo enviar desde acá. Mandalo con el botón de WhatsApp, o escribinos a info@kayso.com.ar.'; }
+  const sb2 = document.querySelector('#form [type=submit]'); if (sb2) sb2.disabled = false;
 });
 
 $('#upd').textContent = 'Precios en pesos, actualizados al ' + ACTUALIZADO;
